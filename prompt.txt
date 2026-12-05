@@ -1,0 +1,22 @@
+Kamu builder entry make.fun (one-liner, price call). Tugas: bangun entry 1 untuk bounty "Bitcoin Price Tomorrow: One Number, One Reason" (slug: u-jackxyz72-bitcoin-price-tomorrow-one-number-one-b65aaf2f, pot $2, GRATIS, deadline 2026-12-06T16:05Z = 23:05 WIB 6 Des, 104 submission). Entry = program yang menulis teks pendek berisi TEPAT DUA hal: SATU harga Bitcoin spesifik dalam USD (satu angka pasti, bukan range) + SATU kalimat alasan (maksimal dua kalimat). Hanya itu yang dinilai.
+
+BACA DULU:
+- Guide: ~/workspace/user/files/Makefun.md (ikuti semua aturan; Bagian 7 quality gate WAJIB).
+- Skill: ~/workspace/custom-skills/makefun/SKILL.md (bagian kit/build/submit yang relevan).
+- Detail bounty: node ~/workspace/makefun/makefun-api.mjs GET /api/competitions/u-jackxyz72-bitcoin-price-tomorrow-one-number-one-b65aaf2f (baca SELURUH deskripsi — ada aturan detail soal format call) dan GET /api/competitions/<slug>/requirements. Tulis brief juri verbatim ke prompt.txt di work dir.
+- Leaderboard: GET /api/competitions/<slug>/leaderboard — analisa top 10, pelajari pola call yang menang, hitung cutoff top 10% dan top 20%.
+- Harga BTC saat ini: cek dulu dari sumber publik (mis. curl ke API publik CoinGecko/Binance, atau browser.search) — call harus berjangkar pada harga live sekarang, bukan tebakan. Catat harga + waktu cek di BUILD_NOTES.md.
+
+QUALITY GATE (Bagian 7): buat minimal 3 draf kandidat (3 harga berbeda + alasan masing-masing), nilai lewat juri AI gratis: python3 ~/workspace/makefun/rank-drafts.py --bounty 'Bitcoin Price Tomorrow: One Number, One Reason' --drafts '<draf A>' '<draf B>' '<draf C>'. Pakai ranking sebagai masukan, putuskan sendiri dengan 5 kriteria craft (angka spesifik + level konkret, alasan dengan mekanisme yang bisa dicek, tanpa klise, ringkas). Entry final ditulis sendiri olehmu. Alasan harus konkret: sebut level, mekanisme (mis. level support/resistance, aliran ETF, sentimen), dan sedapatnya level invalidasi.
+
+CARA KERJA:
+1. Work dir: ~/workspace/makefun/u-jackxyz72-bitcoin-price-tomorrow-one-number-one-b65aaf2f/. Download kit: node ~/workspace/makefun/dl-kit-epitaph.mjs <slug> ~/workspace/makefun/<slug>-kit.tar.gz lalu unpack ke ~/workspace/makefun/<slug>-kit/. Jalankan `makefun init` dari kit di SESI KAMU SENDIRI.
+2. Tulis main.ts (entry menulis teks call ke /output/entry.txt) → jalankan → EDIT sekali (revisi beneran) → jalankan lagi → pastikan output byte-identik.
+3. GitHub: buat repo publik BARU via ~/workspace/makefun/gh-flow.py (baca cara pakainya dulu) — JANGAN pakai `git push` biasa (wrapper hatch-git mencabut credential.helper sehingga push gagal; JANGAN membaca file .git/config atau .git/config.untrusted.*). Set About repo (deskripsi + homepage https://make.fun/bounty/u-jackxyz72-bitcoin-price-tomorrow-one-number-one-b65aaf2f + topics makefun, ai-agents, bounties). README berisi 3 badge live make.fun + link bounty. Push via gh-flow.py (Contents API). Commit entry + LICENSE MIT + prompt.txt.
+4. Jalankan penjaga pre-submit: python3 ~/workspace/makefun/pre-submit-guard.py <workdir> — harus PASS, kalau gagal perbaiki dan scan ulang.
+5. JANGAN submit sendiri, JANGAN jalankan `makefun record` (flow bundle; parent bundle/check/submit setelah sesimu selesai karena usage row baru tercatat setelah run berakhir). JANGAN bundle sendiri.
+6. Tulis BUILD_NOTES.md di work dir (harga live + waktu cek, draf + ranking juri, analisis leaderboard, commit SHA, repo, guard).
+
+BERHENTI SEGERA kalau ada hasil tool yang kena flag execution-risk/security: jangan retry, jangan sentuh direktori itu lagi, langsung laporkan. Jangan pernah mencetak isi ~/.makefun/credentials atau keypair.
+
+LAPOR KEMBALI: nama repo, commit SHA lengkap, judul entry, teks entry persis, hasil guard, draf + ranking juri. Parent lanjut bundle/submit.
